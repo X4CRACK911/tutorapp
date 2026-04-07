@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন — মাদারীপুর টিউশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- Loading screen -->
+<div id="admin-loading" style="
+  position:fixed;inset:0;background:linear-gradient(135deg,#0F766E,#14B8A6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;color:#fff;font-family:'Hind Siliguri',sans-serif;">
+  <div style="font-size:48px;margin-bottom:16px;">📚</div>
+  <div style="font-size:16px;font-weight:700;margin-bottom:8px;">মাদারীপুর টিউশন</div>
+  <div style="font-size:13px;opacity:.8;">অ্যাডমিন প্যানেল লোড হচ্ছে...</div>
+</div>
+
+<!-- Admin app root -->
+<div id="admin-root"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal" onclick="UI.closeModal(event)">
+  <div class="modal-sheet" id="modal-content"></div>
+</div>
+
+<script src="lib/auth.js"></script>
+<script src="lib/dataService.js"></script>
+<script src="lib/emailService.js"></script>
+<script src="lib/ui.js"></script>
+<script src="components/FormBuilder.js"></script>
+<script src="pages/admin.js"></script>
+<script>
+(function(){
+  function hideLoading() {
+    var el = document.getElementById('admin-loading');
+    if (el) { el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(function(){el.remove();},300); }
+  }
+  try {
+    DataService.init().then(function(){
+      AdminPage.boot('admin-root');
+      hideLoading();
+    }).catch(function(e){ throw e; });
+  } catch(e) {
+    console.error('Admin boot error:', e);
+    hideLoading();
+    document.getElementById('admin-root').innerHTML =
+      '<div style="text-align:center;padding:60px 24px;font-family:\'Hind Siliguri\',sans-serif;">' +
+      '<div style="font-size:40px;margin-bottom:12px;">⚠️</div>' +
+      '<div style="font-size:16px;color:#475569;margin-bottom:8px;">' + e.message + '</div>' +
+      '<button onclick="location.reload()" style="margin-top:16px;padding:12px 24px;' +
+      'background:#0F766E;color:#fff;border:none;border-radius:12px;cursor:pointer;' +
+      'font-family:\'Hind Siliguri\',sans-serif;font-size:14px;font-weight:600;">🔄 রিলোড করুন</button>' +
+      '</div>';
+  }
+})();
+</script>
+</body>
+</html>

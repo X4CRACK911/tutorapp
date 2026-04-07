@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0F766E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>মাদারীপুর টিউশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- TOP BAR (no admin icon) -->
+<div class="top-bar" id="top-bar">
+  <div class="top-bar-logo">
+    <div class="logo-icon">📚</div>
+    <div>
+      <div class="logo-text">মাদারীপুর টিউশন</div>
+      <div class="logo-sub">শিক্ষক খুঁজুন সহজে</div>
+    </div>
+  </div>
+  <div class="top-bar-actions">
+    <button class="icon-btn" id="fb-topbar-btn" title="ফেসবুক গ্রুপ" onclick="HomePage.openFacebook()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+    </button>
+
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero" id="hero-section">
+    <div class="hero-badge">🏆 মাদারীপুরের #১ টিউশন প্ল্যাটফর্ম</div>
+    <h1 id="hero-title">সেরা শিক্ষক খুঁজুন মাদারীপুরে</h1>
+    <p id="hero-sub">অভিজ্ঞ ও যাচাইকৃত শিক্ষকদের সাথে সংযুক্ত হোন — সম্পূর্ণ বিনামূল্যে</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="UI.goPage('teachers')">👨‍🏫 শিক্ষক দেখুন</button>
+      <button class="btn-outline" onclick="UI.goPage('post')">📝 পোস্ট করুন</button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <div class="search-box" id="home-searchbox">
+      <span style="font-size:18px">🔍</span>
+      <input type="text" id="home-search" placeholder="শিক্ষক বা বিষয় খুঁজুন..."
+        onkeydown="if(event.key==='Enter')HomePage.doSearch()" autocomplete="off">
+      <button class="search-btn" onclick="HomePage.doSearch()">খুঁজুন</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row" id="home-stats"></div>
+
+  <!-- Facebook group banner -->
+  <div class="fb-banner" id="fb-banner" onclick="HomePage.openFacebook()">
+    <div class="fb-banner-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+    </div>
+    <div class="fb-banner-text">
+      <div class="fb-banner-title">আমাদের ফেসবুক গ্রুপে যোগ দিন</div>
+      <div class="fb-banner-sub">শিক্ষক ও অভিভাবকদের কমিউনিটি</div>
+    </div>
+    <div class="fb-banner-arrow">›</div>
+  </div>
+
+  <!-- Area chips -->
+  <div class="section" style="padding-bottom:0;">
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span>এলাকা বেছে নিন</div>
+    </div>
+  </div>
+  <div class="area-scroll" id="home-area-chips"></div>
+
+  <!-- Featured teachers -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span><span id="featured-section-title">ফিচার্ড শিক্ষক</span></div>
+      <button class="see-all" onclick="UI.goPage('teachers')">সব দেখুন →</button>
+    </div>
+  </div>
+  <div class="teacher-scroll" id="featured-teachers"></div>
+
+  <!-- Recent posts -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span>সাম্প্রতিক পোস্ট</div>
+      <button class="see-all" onclick="UI.goPage('posts')">সব দেখুন →</button>
+    </div>
+    <div id="recent-posts" style="padding:0 12px;"></div>
+  </div>
+
+  <!-- Why us -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span>কেন আমাদের বেছে নেবেন?</div>
+    </div>
+    <div class="why-grid" id="why-cards"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="home-footer">
+    <div class="home-footer-logo">📚 মাদারীপুর টিউশন</div>
+    <div class="home-footer-links">
+      <button onclick="UI.goPage('tutor')">শিক্ষক হন</button>
+      <span>·</span>
+      <button onclick="UI.goPage('post')">পোস্ট করুন</button>
+      <span>·</span>
+      <button onclick="HomePage.openFacebook()">ফেসবুক গ্রুপ</button>
+    </div>
+    <div class="home-footer-delete-section">
+      <div class="home-footer-delete-title">🗑️ ডেটা মুছে ফেলার অনুরোধ</div>
+      <div class="home-footer-delete-btns">
+        <button class="home-footer-delete-btn" onclick="HomePage.requestDeleteTeacher()">
+          👨‍🏫 শিক্ষক ডেটা মুছুন
+        </button>
+        <button class="home-footer-delete-btn" onclick="HomePage.requestDeletePost()">
+          📋 পোস্ট ডেটা মুছুন
+        </button>
+      </div>
+    </div>
+    <div class="home-footer-copy">© ২০২৪ মাদারীপুর টিউশন</div>
+  </div>
+</div>
+
+<!-- TEACHERS PAGE -->
+<div class="page" id="page-teachers">
+  <div class="page-header-bar">
+    <div class="page-header-label">সকল শিক্ষক</div>
+    <div class="search-box" style="padding:10px 14px;border-radius:12px;">
+      <span style="font-size:14px">🔍</span>
+      <input type="text" placeholder="শিক্ষক, বিষয় বা এলাকা..." id="teacher-search"
+        oninput="TeachersPage.render()" autocomplete="off" style="font-size:13px;">
+      <button class="clear-btn" id="tclear" onclick="document.getElementById('teacher-search').value='';TeachersPage.render();this.style.display='none';" style="display:none;">✕</button>
+    </div>
+  </div>
+  <div class="filter-bar" id="teacher-filter-bar"></div>
+  <div id="teacher-count-bar" class="count-bar"></div>
+  <div class="teachers-list" id="teacher-list" style="padding-top:4px;"></div>
+</div>
+
+<!-- POSTS PAGE -->
+<div class="page" id="page-posts">
+  <div class="page-header-bar">
+    <div class="page-header-label">টিউশন পোস্ট</div>
+    <div class="search-box" style="padding:10px 14px;border-radius:12px;">
+      <span style="font-size:14px">🔍</span>
+      <input type="text" placeholder="পোস্ট খুঁজুন..." id="post-search"
+        oninput="PostsPage.render()" autocomplete="off" style="font-size:13px;">
+      <button class="clear-btn" id="pclear" onclick="document.getElementById('post-search').value='';PostsPage.render();this.style.display='none';" style="display:none;">✕</button>
+    </div>
+  </div>
+  <div class="filter-bar" id="post-filter-bar"></div>
+  <div id="post-count-bar" class="count-bar"></div>
+  <div id="posts-list" style="padding:8px 12px 0;"></div>
+</div>
+
+<!-- POST TUITION PAGE -->
+<div class="page" id="page-post">
+  <div class="form-page-header">
+    <button class="back-btn" onclick="UI.goBack()">‹ ফিরে যান</button>
+    <div class="form-page-title">📝 টিউশন পোস্ট করুন</div>
+  </div>
+  <div class="form-card">
+    <div class="form-title">📝 টিউশন পোস্ট করুন</div>
+    <div class="form-subtitle">আপনার প্রয়োজন জানান, শিক্ষক নিজেই যোগাযোগ করবেন</div>
+    <div id="post-form-body"></div>
+  </div>
+</div>
+
+<!-- BECOME TUTOR PAGE -->
+<div class="page" id="page-tutor">
+  <div class="form-page-header">
+    <button class="back-btn" onclick="UI.goBack()">‹ ফিরে যান</button>
+    <div class="form-page-title">👨‍🏫 শিক্ষক হিসেবে যোগ দিন</div>
+  </div>
+  <div class="form-card">
+    <div class="form-title">👨‍🏫 শিক্ষক হিসেবে যোগ দিন</div>
+    <div class="form-subtitle">আপনার প্রোফাইল তৈরি করুন এবং শিক্ষার্থী পান</div>
+    <div id="tutor-form-body"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="UI.goPage('home')">
+    <div class="nav-icon">🏠<div class="nav-indicator"></div></div>
+    <div class="nav-label">হোম</div>
+  </button>
+  <button class="nav-item" id="nav-teachers" onclick="UI.goPage('teachers')">
+    <div class="nav-icon">👨‍🏫<div class="nav-indicator"></div></div>
+    <div class="nav-label">শিক্ষক</div>
+  </button>
+  <button class="nav-center-btn" onclick="UI.goPage('post')">
+    <div class="nav-center-inner">📝</div>
+    <div class="nav-center-label">পোস্ট</div>
+  </button>
+  <button class="nav-item" id="nav-posts" onclick="UI.goPage('posts')">
+    <div class="nav-icon">📋<div class="nav-indicator"></div></div>
+    <div class="nav-label">পোস্টসমূহ</div>
+  </button>
+  <button class="nav-item" id="nav-tutor" onclick="UI.goPage('tutor')">
+    <div class="nav-icon">🎓<div class="nav-indicator"></div></div>
+    <div class="nav-label">যোগ দিন</div>
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="UI.closeModal(event)">
+  <div class="modal-sheet" id="modal-content"></div>
+</div>
+
+<!-- WhatsApp FAB -->
+<button class="fab wa-fab" id="wa-fab" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<!-- Facebook FAB -->
+<button class="fab fb-fab" id="fb-fab" title="ফেসবুক গ্রুপ" onclick="HomePage.openFacebook()">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="lib/auth.js"></script>
+<script src="lib/dataService.js"></script>
+<script src="lib/emailService.js"></script>
+<script src="lib/ui.js"></script>
+<script src="components/FilterBar.js"></script>
+<script src="components/TeacherCard.js"></script>
+<script src="components/PostCard.js"></script>
+<script src="components/FormBuilder.js"></script>
+<script src="pages/home.js"></script>
+<script src="pages/teachers.js"></script>
+<script src="pages/posts.js"></script>
+<script src="pages/forms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
